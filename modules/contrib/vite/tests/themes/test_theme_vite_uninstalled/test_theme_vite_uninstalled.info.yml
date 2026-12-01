@@ -1,0 +1,12 @@
+name: 'Uninstalled Vite test theme'
+type: theme
+base theme: false
+core_version_requirement: ^9 || ^10 || ^11
+
+vite:
+  enabled: true
+
+# Information added by Drupal.org packaging script on 2026-09-29
+version: '1.5.7'
+project: 'vite'
+datestamp: 1790716077

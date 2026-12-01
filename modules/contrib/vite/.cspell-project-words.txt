@@ -1,0 +1,4 @@
+devmode
+minifiers
+mymodule
+reactapp
