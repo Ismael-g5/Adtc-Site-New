@@ -1,0 +1,26 @@
+name: ADTC
+type: theme
+'base theme': false
+version: 1.0.0
+libraries:
+  - adtc/base
+  - adtc/messages
+  - core/normalize
+libraries-extend:
+  user/drupal.user:
+    - adtc/user
+  core/drupal.dropbutton:
+    - adtc/dropbutton
+  core/drupal.dialog:
+    - adtc/dialog
+  file/drupal.file:
+    - adtc/file
+  core/drupal.item-list:
+    - adtc/item-list
+  core/drupal.progress:
+    - adtc/progress
+  core/drupal.tablesort:
+    - adtc/drupal.tablesort
+description: ''
+core_version_requirement: ^11
+generator: 'starterkit_theme:11.4.14'
