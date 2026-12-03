@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área do membro · ADTC Croatá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@380;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { ink:'#162033', pine:'#1d4a3c', gold:'#9a7340', cream:'#f3eee6', clay:'#7d3a34', mist:'#e7e1d6' },
+      fontFamily: { serif:['Fraunces','Georgia','serif'], sans:['Outfit','sans-serif'] }
+    }}}
+  </script>
+</head>
+<body class="bg-[#e8efe9] text-ink font-sans antialiased">
+  <div class="bg-pine text-cream">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 text-sm">
+      <p>Área restrita · somente membros cadastrados</p>
+      <a class="underline decoration-gold/80 underline-offset-4" href="index.html">Sair e voltar ao site</a>
+    </div>
+  </div>
+  <div class="mx-auto grid max-w-6xl gap-6 px-5 py-8 md:grid-cols-[15rem_1fr]">
+    <aside class="h-fit rounded-[1.6rem] bg-ink p-5 text-cream">
+      <p class="text-xs uppercase tracking-[0.16em] text-gold">ADTC</p>
+      <p class="mt-2 font-serif text-2xl">Olá, membro</p>
+      <nav class="mt-6 grid gap-2 text-sm" aria-label="Área do membro">
+        <a class="rounded-xl bg-white/10 px-3 py-2" href="#avisos">Avisos</a>
+        <a class="rounded-xl px-3 py-2 text-cream/80" href="#escala">Escala do culto</a>
+        <a class="rounded-xl px-3 py-2 text-cream/80" href="#oracao">Pedidos de oração</a>
+        <a class="rounded-xl px-3 py-2 text-cream/80" href="#agenda">Aniversariantes</a>
+      </nav>
+    </aside>
+    <main>
+      <header>
+        <h1 class="font-serif text-4xl">Painel da membresia</h1>
+        <p class="mt-2 max-w-xl text-ink/70">O que a igreja não publica no Instagram nem na home: avisos internos, escala e pedidos reservados. No Drupal, esta tela só abre depois do login.</p>
+      </header>
+      <section id="avisos" class="mt-8 rounded-[1.6rem] bg-white p-6">
+        <h2 class="font-serif text-2xl">Avisos internos</h2>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="border-b border-mist pb-3">Ensaio do louvor antes do culto de domingo. Horário a confirmar com o ministério.</li>
+          <li class="border-b border-mist pb-3">Reunião de obreiros marcada pela liderança. A data entra aqui, não na página pública.</li>
+          <li>Visitantes continuam vendo só cultos, história, ministérios e contato.</li>
+        </ul>
+      </section>
+      <section id="escala" class="mt-4 grid gap-4 md:grid-cols-2">
+        <article class="rounded-[1.6rem] bg-white p-6">
+          <h2 class="font-serif text-2xl">Escala do culto</h2>
+          <ul class="mt-4 space-y-2 text-sm text-ink/75">
+            <li>Recepção — a definir</li>
+            <li>Louvor — a definir</li>
+            <li>Palavra — a definir</li>
+            <li>Infantil — a definir</li>
+          </ul>
+        </article>
+        <article id="oracao" class="rounded-[1.6rem] bg-pine p-6 text-cream">
+          <h2 class="font-serif text-2xl">Pedidos de oração</h2>
+          <p class="mt-3 text-sm text-cream/80">Lista visível só para quem tem cadastro. O formulário público de contato não mostra estes pedidos.</p>
+        </article>
+      </section>
+      <section id="agenda" class="mt-4 rounded-[1.6rem] bg-white p-6">
+        <h2 class="font-serif text-2xl">Aniversariantes do mês</h2>
+        <p class="mt-2 text-sm text-ink/70">Os nomes saem do cadastro de membros. Nenhum nome foi inventado neste template.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

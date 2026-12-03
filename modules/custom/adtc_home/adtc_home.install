@@ -1,0 +1,83 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for ADTC Home.
+ */
+
+use Drupal\block\Entity\Block;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+
+/**
+ * Implements hook_install().
+ */
+function adtc_home_install(): void {
+  if (!FieldStorageConfig::loadByName('block_content', 'field_ordem')) {
+    FieldStorageConfig::create([
+      'field_name' => 'field_ordem',
+      'entity_type' => 'block_content',
+      'type' => 'integer',
+      'cardinality' => 1,
+    ])->save();
+  }
+  if (!FieldConfig::load('block_content.banner_hero.field_ordem')) {
+    FieldConfig::create([
+      'field_name' => 'field_ordem',
+      'entity_type' => 'block_content',
+      'bundle' => 'banner_hero',
+      'label' => 'Ordem',
+      'description' => 'Número menor aparece primeiro no banner.',
+      'required' => FALSE,
+      'default_value' => [['value' => 0]],
+    ])->save();
+  }
+
+  $form = \Drupal::service('entity_display.repository')
+    ->getFormDisplay('block_content', 'banner_hero', 'default');
+  $form->setComponent('field_ordem', [
+    'type' => 'number',
+    'weight' => -10,
+  ]);
+  $form->save();
+
+  $order = [
+    'Casa de oração' => 0,
+    'Culto de domingo' => 1,
+    'Ministérios' => 2,
+    'Visite o templo' => 3,
+  ];
+  $blocks = \Drupal::entityTypeManager()->getStorage('block_content')->loadByProperties([
+    'type' => 'banner_hero',
+  ]);
+  foreach ($blocks as $block) {
+    $label = $block->label();
+    if (isset($order[$label])) {
+      $block->set('field_ordem', $order[$label]);
+      $block->save();
+    }
+  }
+
+  if (!Block::load('adtc_banner_hero')) {
+    Block::create([
+      'id' => 'adtc_banner_hero',
+      'theme' => 'adtc',
+      'region' => 'highlighted',
+      'weight' => -10,
+      'plugin' => 'adtc_banner_hero',
+      'settings' => [
+        'id' => 'adtc_banner_hero',
+        'label' => 'Banner hero',
+        'label_display' => '0',
+        'provider' => 'adtc_home',
+      ],
+      'visibility' => [
+        'request_path' => [
+          'id' => 'request_path',
+          'negate' => FALSE,
+          'pages' => '<front>',
+        ],
+      ],
+    ])->save();
+  }
+}

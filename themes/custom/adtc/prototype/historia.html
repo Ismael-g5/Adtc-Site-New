@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>História · ADTC Croatá</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@380;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { ink:'#162033', pine:'#1d4a3c', gold:'#9a7340', cream:'#f3eee6', clay:'#7d3a34', mist:'#e7e1d6' },
+      fontFamily: { serif:['Fraunces','Georgia','serif'], sans:['Outfit','sans-serif'] }
+    }}}
+  </script>
+</head>
+<body class="bg-cream text-ink font-sans antialiased">
+  <div class="bg-ink text-cream/80 text-sm">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2">
+      <p>Croatá, Barreira — Ceará</p>
+      <a class="underline decoration-gold/70 underline-offset-4" href="https://www.instagram.com/adtccroata_/" target="_blank" rel="noopener">@adtccroata_</a>
+    </div>
+  </div>
+  <header class="sticky top-0 z-40 border-b border-mist bg-cream/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="grid h-11 w-11 place-items-center rounded-full border border-gold text-xs font-semibold tracking-wider text-pine">AD</span>
+        <span class="leading-tight"><span class="block font-serif text-lg">Templo Central</span><span class="block text-xs text-ink/60">Assembleia de Deus</span></span>
+      </a>
+      <button class="rounded-full border border-ink/15 px-3 py-2 text-sm md:hidden" type="button" aria-expanded="false" aria-controls="menu" onclick="const m=document.getElementById('menu'); const open=m.classList.toggle('hidden')===false; this.setAttribute('aria-expanded', open)">Menu</button>
+      <nav id="menu" class="hidden absolute left-0 right-0 top-full border-b border-mist bg-cream px-5 py-4 md:static md:flex md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0">
+        <a class="block py-2 text-sm" href="index.html">Início</a>
+        <a class="block py-2 text-sm font-medium text-pine" href="historia.html">História</a>
+        <a class="block py-2 text-sm" href="cultos.html">Cultos</a>
+        <a class="block py-2 text-sm" href="ministerios.html">Ministérios</a>
+        <a class="block py-2 text-sm" href="contato.html">Contato</a>
+        <a class="mt-2 inline-flex rounded-full bg-pine px-4 py-2 text-sm text-cream md:mt-0" href="membros.html">Área do membro</a>
+      </nav>
+    </div>
+  </header>
+  <main class="mx-auto max-w-6xl px-5 py-14">
+    <p class="text-sm uppercase tracking-[0.18em] text-gold">A igreja</p>
+    <h1 class="mt-3 max-w-2xl font-serif text-5xl">A história do Templo Central.</h1>
+    <p class="mt-5 max-w-2xl text-lg text-ink/75">Esta página guarda a memória da Assembleia de Deus em Croatá. Os marcos abaixo estão sem data de propósito: a liderança completa o que a comunidade reconhece como sua história.</p>
+    <ol class="mt-12 space-y-6">
+      <li class="grid gap-4 border-t border-mist pt-6 md:grid-cols-[8rem_1fr]">
+        <p class="font-serif text-2xl text-gold">—</p>
+        <div><h2 class="font-serif text-3xl">Origem</h2><p class="mt-2 max-w-xl text-ink/75">Como a igreja começou em Croatá, quem reuniu as primeiras famílias e onde foram os primeiros cultos.</p></div>
+      </li>
+      <li class="grid gap-4 border-t border-mist pt-6 md:grid-cols-[8rem_1fr]">
+        <p class="font-serif text-2xl text-gold">—</p>
+        <div><h2 class="font-serif text-3xl">O templo</h2><p class="mt-2 max-w-xl text-ink/75">A construção do Templo Central, as ampliações e o que o prédio representa para o distrito.</p></div>
+      </li>
+      <li class="grid gap-4 border-t border-mist pt-6 md:grid-cols-[8rem_1fr]">
+        <p class="font-serif text-2xl text-gold">—</p>
+        <div><h2 class="font-serif text-3xl">A vida da igreja</h2><p class="mt-2 max-w-xl text-ink/75">Ministérios que nasceram aqui, convenções, missões e o cuidado com as congregações próximas.</p></div>
+      </li>
+      <li class="grid gap-4 border-t border-mist py-6 md:grid-cols-[8rem_1fr]">
+        <p class="font-serif text-2xl text-gold">Hoje</p>
+        <div><h2 class="font-serif text-3xl">Croatá, Barreira</h2><p class="mt-2 max-w-xl text-ink/75">Uma igreja local da Assembleia de Deus, com cultos abertos à comunidade e uma área reservada aos membros.</p></div>
+      </li>
+    </ol>
+  </main>
+  <footer class="border-t border-mist">
+    <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5 py-8 text-sm text-ink/70">
+      <p>ADTC · Templo Central · Croatá</p>
+      <a href="contato.html">Falar com a secretaria</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -4,7 +4,9 @@ type: theme
 version: 1.0.0
 libraries:
   - adtc/base
+  - adtc/header
   - adtc/messages
+  - adtc/tailwind
   - core/normalize
 libraries-extend:
   user/drupal.user:

@@ -2,29 +2,24 @@
 {#
 /**
  * @file
- * Theme override for a branding block.
- *
- * Each branding element variable (logo, name, slogan) is only available if
- * enabled in the block configuration.
- *
- * Available variables:
- * - site_logo: Logo for site as defined in Appearance or theme settings.
- * - site_name: Name for site as defined in Site information settings.
- * - site_slogan: Slogan for site as defined in Site information settings.
+ * Logo do site. O arquivo padrão do tema é a gota do Drupal, então nesse
+ * caso a marca é o monograma. Um logo enviado nas configurações do tema
+ * substitui o monograma.
  */
 #}
 {% block content %}
-  {% if site_logo %}
-    <a href="{{ path('<front>') }}" rel="home" class="site-logo">
-      <img src="{{ site_logo }}" alt="{{ 'Home'|t }}" fetchpriority="high" />
-    </a>
-  {% endif %}
-  {% if site_name %}
-    <div class="site-name">
-      <a href="{{ path('<front>') }}" rel="home">{{ site_name }}</a>
-    </div>
-  {% endif %}
-  {% if site_slogan %}
-    <div class="site-slogan">{{ site_slogan }}</div>
-  {% endif %}
+  {% set logo_padrao = site_logo and 'themes/custom/adtc/logo.svg' in site_logo %}
+  <a href="{{ path('<front>') }}" rel="home" class="adtc-logo">
+    {% if site_logo and not logo_padrao %}
+      <img class="adtc-logo__img" src="{{ site_logo }}" alt="" fetchpriority="high" />
+    {% else %}
+      <span class="adtc-logo__marca" aria-hidden="true">AD</span>
+    {% endif %}
+    <span class="adtc-logo__texto">
+      {% if site_name %}
+        <span class="adtc-logo__nome">{{ site_name }}</span>
+      {% endif %}
+      <span class="adtc-logo__slogan">{{ site_slogan ? site_slogan : 'Assembleia de Deus'|t }}</span>
+    </span>
+  </a>
 {% endblock %}

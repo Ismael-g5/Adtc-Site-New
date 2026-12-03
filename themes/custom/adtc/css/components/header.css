@@ -1,0 +1,210 @@
+.adtc-topo {
+  color: #fff;
+  background: #162033;
+  font-family: Outfit, "Segoe UI", sans-serif;
+}
+
+.path-frontpage .layout-container {
+  position: relative;
+}
+
+.path-frontpage header {
+  position: absolute;
+  z-index: 20;
+  inset-inline: 0;
+  top: 0;
+}
+
+.path-frontpage .adtc-topo {
+  background: transparent;
+}
+
+.path-frontpage .adtc-topo__linha {
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+.path-frontpage .adtc-topo__barra {
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(2px);
+}
+
+.path-frontpage .region-breadcrumb,
+.path-frontpage .region-secondary-menu {
+  display: none;
+}
+
+.adtc-topo__linha,
+.adtc-topo__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+}
+
+.adtc-topo__linha {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 0.875rem;
+}
+
+.adtc-topo__linha .field,
+.adtc-topo__linha .field__item,
+.adtc-topo__linha .field__items {
+  margin: 0;
+}
+
+.adtc-topo__linha .field__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.adtc-topo__linha a {
+  color: #fff;
+  text-underline-offset: 4px;
+  text-decoration-color: #9a7340;
+}
+
+.adtc-topo__barra {
+  padding-block: 1rem;
+}
+
+.adtc-branding {
+  margin: 0;
+}
+
+.adtc-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.adtc-logo__marca,
+.adtc-logo__img {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #9a7340;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.adtc-logo__marca {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.adtc-logo__nome,
+.adtc-logo__slogan {
+  display: block;
+  line-height: 1.15;
+}
+
+.adtc-logo__nome {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.125rem;
+}
+
+.adtc-logo__slogan {
+  margin-top: 0.15rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.75rem;
+}
+
+.adtc-menu,
+.adtc-menu__sub {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adtc-menu__item {
+  margin: 0;
+  padding: 0;
+}
+
+.adtc-menu__link {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.adtc-menu__item.is-active > .adtc-menu__link,
+.adtc-menu__link.is-active {
+  color: #fff;
+}
+
+.adtc-menu__link--cta {
+  display: inline-flex;
+  border-radius: 999px;
+  background: #e0a52e;
+  color: #162033;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+.adtc-menu__link--cta.is-active,
+.adtc-menu__item.is-active > .adtc-menu__link--cta {
+  color: #162033;
+}
+
+.adtc-topo__toggle {
+  display: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .adtc-topo__barra {
+    flex-wrap: wrap;
+  }
+
+  .adtc-topo__toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .adtc-topo__menu {
+    display: none;
+    flex-basis: 100%;
+  }
+
+  .adtc-topo__menu.is-open {
+    display: block;
+  }
+
+  .adtc-menu {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding-block: 0.5rem 0.25rem;
+  }
+
+  .adtc-menu__link {
+    display: inline-flex;
+    padding-block: 0.45rem;
+  }
+}

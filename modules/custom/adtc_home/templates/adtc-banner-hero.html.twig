@@ -1,0 +1,42 @@
+{#
+/**
+ * @file
+ * Slider do banner hero, no mesmo desenho do protótipo.
+ */
+#}
+{% if slides %}
+  <section class="adtc-hero" data-adtc-hero aria-roledescription="carrossel" aria-label="{{ 'Destaques da igreja'|t }}">
+    {% for slide in slides %}
+      <article class="adtc-hero__slide{% if loop.first %} is-active{% endif %}" {% if not loop.first %}aria-hidden="true"{% endif %}>
+        <img class="adtc-hero__image" src="{{ slide.image }}" alt="{{ slide.alt }}">
+        <div class="adtc-hero__shade"></div>
+        <div class="adtc-hero__content">
+          <div class="adtc-hero__copy">
+            {% if slide.kicker %}
+              <p class="adtc-hero__kicker">{{ slide.kicker }}</p>
+            {% endif %}
+            <h2 class="adtc-hero__title">{{ slide.title }}</h2>
+            {% if slide.subtitle %}
+              <p class="adtc-hero__text">{{ slide.subtitle }}</p>
+            {% endif %}
+            <div class="adtc-hero__actions">
+              {% if slide.primary_url %}
+                <a class="adtc-hero__primary" href="{{ slide.primary_url }}">{{ slide.primary_title }}</a>
+              {% endif %}
+              {% if slide.secondary_url %}
+                <a class="adtc-hero__secondary" href="{{ slide.secondary_url }}">{{ slide.secondary_title }}</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+    <div class="adtc-hero__top"></div>
+    {% if slides|length > 1 %}
+      <div class="adtc-hero__nav">
+        <button type="button" data-adtc-hero-prev aria-label="{{ 'Slide anterior'|t }}">‹</button>
+        <button type="button" data-adtc-hero-next aria-label="{{ 'Próximo slide'|t }}">›</button>
+      </div>
+    {% endif %}
+  </section>
+{% endif %}

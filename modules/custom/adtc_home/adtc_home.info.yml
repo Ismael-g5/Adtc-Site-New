@@ -1,0 +1,10 @@
+name: 'ADTC Home'
+type: module
+description: 'Um bloco único de banner hero, montado com os slides da biblioteca.'
+core_version_requirement: ^11
+package: ADTC
+dependencies:
+  - drupal:block
+  - drupal:block_content
+  - drupal:image
+  - drupal:link

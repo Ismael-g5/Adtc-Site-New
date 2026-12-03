@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Topo do site: linha de local, logo e menu principal.
+ */
+#}
+<div{{ attributes.addClass('adtc-topo') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  <div class="adtc-topo__linha">
+    <div class="adtc-topo__lugar">{{ content.field_linha_topo }}</div>
+    <div class="adtc-topo__redes">{{ content.field_redes_sociais }}</div>
+  </div>
+  <div class="adtc-topo__barra">
+    {{ site_branding }}
+    <button class="adtc-topo__toggle" type="button" aria-expanded="false" aria-controls="adtc-menu">{{ 'Menu'|t }}</button>
+    <nav id="adtc-menu" class="adtc-topo__menu" aria-label="{{ 'Principal'|t }}">
+      {{ main_menu }}
+    </nav>
+  </div>
+</div>

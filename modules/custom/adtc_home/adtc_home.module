@@ -1,0 +1,19 @@
+<?php
+
+/**
+ * @file
+ * Banner hero da página inicial.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function adtc_home_theme(): array {
+  return [
+    'adtc_banner_hero' => [
+      'variables' => [
+        'slides' => [],
+      ],
+    ],
+  ];
+}

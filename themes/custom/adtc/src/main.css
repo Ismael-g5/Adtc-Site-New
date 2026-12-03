@@ -1,0 +1,16 @@
+@import "tailwindcss" important;
+
+@theme {
+  --color-ink: #162033;
+  --color-pine: #1d4a3c;
+  --color-gold: #9a7340;
+  --color-cream: #f3eee6;
+  --color-clay: #7d3a34;
+  --color-mist: #e7e1d6;
+  --font-serif: Fraunces, Georgia, serif;
+  --font-sans: Outfit, "Segoe UI", sans-serif;
+}
+
+@source "../templates";
+@source "../prototype";
+@source "../../../../modules/custom";
